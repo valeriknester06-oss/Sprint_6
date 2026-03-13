@@ -16,18 +16,18 @@ public class LionTest {
     Feline feline;
 
     @Test
-    public void getKittensReturnsMockValue() throws Exception {
+    public void getKittensTest() throws Exception {
         Mockito.when(feline.getKittens()).thenReturn(3);
 
         Lion lion = new Lion("Самец", feline);
 
-        int kittens = lion.getKittens();
+        int result = lion.getKittens();
 
-        Assert.assertEquals(3, kittens);
+        Assert.assertEquals(3, result);
     }
 
     @Test
-    public void getFoodReturnsMockFood() throws Exception {
+    public void getFoodTest() throws Exception {
         Mockito.when(feline.eatMeat()).thenReturn(List.of("Животные", "Птицы", "Рыба"));
 
         Lion lion = new Lion("Самец", feline);
@@ -38,36 +38,26 @@ public class LionTest {
     }
 
     @Test
-    public void getFamilyReturnsCorrectFamily() throws Exception {
+    public void doesHaveManeMaleTest() throws Exception {
         Lion lion = new Lion("Самец", feline);
 
-        String family = lion.getFamily();
+        boolean result = lion.doesHaveMane();
 
-        Assert.assertEquals("Кошачьи", family);
+        Assert.assertTrue(result);
     }
 
     @Test
-    public void constructorAcceptsMale() {
-        try {
-            Lion lion = new Lion("Самец", feline);
-            Assert.assertNotNull(lion);
-        } catch (Exception e) {
-            Assert.fail();
-        }
+    public void doesHaveManeFemaleTest() throws Exception {
+        Lion lion = new Lion("Самка", feline);
+
+        boolean result = lion.doesHaveMane();
+
+        Assert.assertFalse(result);
     }
 
     @Test
-    public void constructorAcceptsFemale() {
-        try {
-            Lion lion = new Lion("Самка", feline);
-            Assert.assertNotNull(lion);
-        } catch (Exception e) {
-            Assert.fail();
-        }
-    }
+    public void constructorExceptionTest() {
 
-    @Test
-    public void constructorThrowsException() {
         Exception exception = Assert.assertThrows(
                 Exception.class,
                 () -> new Lion("Неизвестно", feline)

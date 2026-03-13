@@ -8,7 +8,18 @@ import java.util.List;
 public class FelineTest {
 
     @Test
-    public void getFamilyReturnsFelineFamily() {
+    public void eatMeatTest() throws Exception {
+
+        Feline feline = new Feline();
+
+        List<String> food = feline.eatMeat();
+
+        Assert.assertEquals(List.of("Животные", "Птицы", "Рыба"), food);
+    }
+
+    @Test
+    public void getFamilyTest() {
+
         Feline feline = new Feline();
 
         String family = feline.getFamily();
@@ -17,7 +28,8 @@ public class FelineTest {
     }
 
     @Test
-    public void getKittensReturnsOne() {
+    public void getKittensWithoutParamTest() {
+
         Feline feline = new Feline();
 
         int kittens = feline.getKittens();
@@ -26,11 +38,12 @@ public class FelineTest {
     }
 
     @Test
-    public void eatMeatReturnsPredatorFood() throws Exception {
+    public void getKittensWithParamTest() {
+
         Feline feline = new Feline();
 
-        List<String> food = feline.eatMeat();
+        int kittens = feline.getKittens(5);
 
-        Assert.assertEquals(List.of("Животные", "Птицы", "Рыба"), food);
+        Assert.assertEquals(5, kittens);
     }
 }
